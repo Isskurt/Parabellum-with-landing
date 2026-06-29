@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forecasting · Parabellum ISOS</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 + Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom design system -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="backdrop"></div>
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="sidebar__brand d-flex align-items-center gap-2">
+      <img src="assets/img/logo.svg" class="logo-mark" alt="Parabellum logo">
+      <div>
+        <div class="brand-name">PARABELLUM</div>
+        <div class="brand-sub">STEEL &amp; IRON WORKS</div>
+      </div>
+    </div>
+
+    <div class="sidebar__user">
+      <div class="avatar-gold">AU</div>
+      <div>
+        <div class="u-name">Admin User</div>
+        <div class="u-role">System Administrator</div>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="nav-section">MAIN</div>
+      <a class="nav-link" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+      <div class="nav-section">INVENTORY &amp; SALES</div>
+      <a class="nav-link" href="inventory.html"><i class="bi bi-box-seam-fill"></i><span>Inventory</span> <span class="badge b-danger">2</span></a>
+      <a class="nav-link" href="customers.html"><i class="bi bi-people-fill"></i><span>Customers</span></a>
+      <a class="nav-link" href="projects.html"><i class="bi bi-kanban-fill"></i><span>Projects</span></a>
+      <a class="nav-link" href="transactions.html"><i class="bi bi-receipt-cutoff"></i><span>Transactions</span></a>
+      <a class="nav-link" href="commissions.html"><i class="bi bi-cash-coin"></i><span>Commissions</span></a>
+      <div class="nav-section">INTELLIGENCE</div>
+      <a class="nav-link active" href="forecasting.html"><i class="bi bi-graph-up-arrow"></i><span>Forecasting</span> <span class="badge b-gold">AI</span></a>
+      <a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-bar-graph-fill"></i><span>Reports</span></a>
+      <div class="nav-section">SYSTEM</div>
+      <a class="nav-link" href="settings.html"><i class="bi bi-gear-fill"></i><span>Settings</span></a>
+      <a class="nav-link" href="profile.html"><i class="bi bi-person-badge-fill"></i><span>Profile</span></a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <a href="login.html" class="btn-back-system d-block text-center text-decoration-none">
+        <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+      </a>
+    </div>
+  </aside>
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <!-- ============ TOPBAR ============ -->
+    <header class="topbar">
+      <button class="hamburger" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+
+      <div class="topbar__search dropdown">
+        <i class="bi bi-search"></i>
+        <input type="text" class="form-control" placeholder="Search inventory, customers, projects…"
+               data-bs-toggle="dropdown" aria-label="Global search" autocomplete="off">
+        <ul class="dropdown-menu dropdown-panel mt-2">
+          <li><div class="dp-head"><h6>Quick search</h6><span class="badge b-neutral">Global</span></div></li>
+          <a href="inventory.html" class="dp-item text-decoration-none">
+            <div class="dp-ic b-neutral"><i class="bi bi-box-seam"></i></div>
+            <div><div class="dp-title text-dark">Search Inventory</div><div class="dp-time">Open inventory module</div></div>
+          </a>
+          <a href="customers.html" class="dp-item text-decoration-none">
+            <div class="dp-ic b-neutral"><i class="bi bi-people"></i></div>
+            <div><div class="dp-title text-dark">Search Customers</div><div class="dp-time">Open customers module</div></div>
+          </a>
+          <a href="projects.html" class="dp-item text-decoration-none">
+            <div class="dp-ic b-neutral"><i class="bi bi-kanban"></i></div>
+            <div><div class="dp-title text-dark">Search Projects</div><div class="dp-time">Open projects module</div></div>
+          </a>
+          <a href="transactions.html" class="dp-item text-decoration-none">
+            <div class="dp-ic b-neutral"><i class="bi bi-receipt-cutoff"></i></div>
+            <div><div class="dp-title text-dark">Search Transactions</div><div class="dp-time">Open transactions module</div></div>
+          </a>
+        </ul>
+      </div>
+
+      <div class="topbar__actions">
+        <!-- Notifications -->
+        <div class="dropdown">
+          <button class="icon-btn" data-bs-toggle="dropdown" aria-label="Notifications" data-bs-auto-close="outside">
+            <i class="bi bi-bell"></i><span class="dot"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end dropdown-panel mt-2">
+            <div class="dp-head"><h6>Notifications</h6><a href="#" class="small text-decoration-none" style="color:var(--primary)">Mark all read</a></div>
+        <a href="notifications-#" class="dp-item text-decoration-none" onclick="return false">
+          <div class="dp-ic b-danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <div><div class="dp-title text-dark">Low stock: GI Sheet Corrugated 0.5mm</div><div class="dp-time">8 minutes ago</div></div>
+        </a>
+        <a href="notifications-#" class="dp-item text-decoration-none" onclick="return false">
+          <div class="dp-ic b-info"><i class="bi bi-graph-up-arrow"></i></div>
+          <div><div class="dp-title text-dark">Forecast completed for Deformed Steel Bar</div><div class="dp-time">1 hour ago</div></div>
+        </a>
+        <a href="notifications-#" class="dp-item text-decoration-none" onclick="return false">
+          <div class="dp-ic b-success"><i class="bi bi-receipt"></i></div>
+          <div><div class="dp-title text-dark">Transaction TXN-4501 marked as Paid</div><div class="dp-time">3 hours ago</div></div>
+        </a>
+        <a href="notifications-#" class="dp-item text-decoration-none" onclick="return false">
+          <div class="dp-ic b-gold"><i class="bi bi-kanban"></i></div>
+          <div><div class="dp-title text-dark">Project PRJ-302 progress updated to 54%</div><div class="dp-time">Yesterday</div></div>
+        </a>
+        <a href="notifications-#" class="dp-item text-decoration-none" onclick="return false">
+          <div class="dp-ic b-danger"><i class="bi bi-x-octagon-fill"></i></div>
+          <div><div class="dp-title text-dark">Out of stock: Square Tube 2x2 (1.5mm)</div><div class="dp-time">Yesterday</div></div>
+        </a>
+            <div class="text-center py-2 border-top"><a href="#" class="small text-decoration-none" style="color:var(--primary)">View all notifications</a></div>
+          </div>
+        </div>
+
+        <!-- Help -->
+        <button class="icon-btn" data-bs-toggle="tooltip" title="Help &amp; Support"><i class="bi bi-question-circle"></i></button>
+
+        <!-- Profile -->
+        <div class="dropdown">
+          <div class="topbar__profile" data-bs-toggle="dropdown" role="button">
+            <div class="avatar-sm">AU</div>
+            <div class="p-meta">
+              <div class="p-name">Admin User</div>
+              <div class="p-role">Administrator</div>
+            </div>
+            <i class="bi bi-chevron-down small text-muted-2"></i>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end mt-2" style="border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow-lg);min-width:200px;">
+            <li><a class="dropdown-item py-2" href="profile.html"><i class="bi bi-person-circle me-2"></i>My Profile</a></li>
+            <li><a class="dropdown-item py-2" href="settings.html"><i class="bi bi-gear me-2"></i>Settings</a></li>
+            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-shield-lock me-2"></i>Security</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item py-2 text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main class="page">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Intelligence</li><li class="breadcrumb-item active" aria-current="page">Forecasting</li></ol></nav>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Demand Forecasting</h1>
+          <p class="page-subtitle">Machine Learning material demand prediction (MLR).</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap"><span class="badge b-gold align-self-center"><i class="bi bi-cpu me-1"></i>AI-Powered</span></div>
+      </div>
+      <!-- ML Banner (matches reference) -->
+      <div class="card accent-card mb-4">
+        <div class="card-body">
+          <h2 class="panel-title mb-2" style="font-size:1.35rem;"><i class="bi bi-cpu me-2"></i>Machine Learning Forecasting Dashboard</h2>
+          <p class="mb-0 text-muted-2">This module demonstrates the integration of the <strong>Multiple Linear Regression</strong> model used to forecast construction material demand based on historical inventory, transactions, current stock level and active projects.</p>
+        </div>
+      </div>
+
+      <!-- KPI cards (matches reference) -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="kpi"><div class="kpi-label">Forecast Model</div><div class="kpi-value">MLR</div><div class="kpi-sub">Multiple Linear Regression</div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi"><div class="kpi-label">Material</div><div class="kpi-value" id="kpiMaterial" style="font-size:1.7rem">Steel Bar</div><div class="kpi-sub">Selected Forecast Material</div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi"><div class="kpi-label">Predicted Demand</div><div class="kpi-value" id="kpiPredicted">150</div><div class="kpi-sub">Expected Units Next Month</div></div></div>
+        <div class="col-6 col-lg-3"><div class="kpi"><div class="kpi-label">Recommended Restock</div><div class="kpi-value" id="kpiReorder">70</div><div class="kpi-sub">Suggested Inventory Quantity</div></div></div>
+      </div>
+
+      <!-- Forecast Input + Result (matches reference) -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-7"><div class="card h-100"><div class="card-body">
+          <h3 class="panel-title">Forecast Input</h3>
+          <p class="panel-sub mb-3">Input variables required by the prediction model.</p>
+          <form id="forecastForm" class="row g-3">
+            <div class="col-md-6"><label class="form-label">Material</label>
+              <select class="form-select" id="fcMaterial">
+                <option>Steel Bar</option><option>MS Plate</option><option>GI Sheet</option>
+                <option>Angle Bar</option><option>H-Beam</option><option>C-Purlins</option>
+              </select></div>
+            <div class="col-md-6"><label class="form-label">Forecast Month</label><input type="month" class="form-control" value="2026-07"></div>
+            <div class="col-md-6"><label class="form-label">Past Demand</label><input type="number" class="form-control" id="fcPast" value="120"></div>
+            <div class="col-md-6"><label class="form-label">Transaction Volume</label><input type="number" class="form-control" id="fcTxn" value="35"></div>
+            <div class="col-md-6"><label class="form-label">Current Stock</label><input type="number" class="form-control" id="fcStock" value="80"></div>
+            <div class="col-md-6"><label class="form-label">Active Projects</label><input type="number" class="form-control" id="fcProjects" value="4"></div>
+            <div class="col-12"><button type="submit" class="btn btn-primary w-100 py-2"><i class="bi bi-lightning-charge me-1"></i>Generate Forecast</button></div>
+          </form>
+        </div></div></div>
+
+        <div class="col-lg-5"><div class="card h-100"><div class="card-body">
+          <h3 class="panel-title">Forecast Result</h3>
+          <p class="panel-sub mb-3">Prediction generated by the trained MLR model.</p>
+          <div class="result-line mb-3"><div class="rl-label">Material</div><div class="rl-value" id="resMaterial">Steel Bar</div></div>
+          <div class="highlight-panel mb-3"><div class="rl-label">Predicted Demand</div><div class="rl-value" id="resPredicted">150 pcs</div></div>
+          <div class="result-line mb-3"><div class="rl-label">Current Stock</div><div class="rl-value" id="resStock">80 pcs</div></div>
+          <div class="alert alert-soft-danger mb-0"><div class="fw-bold mb-1"><i class="bi bi-lightbulb me-1"></i>Recommended Action</div><div id="resReorder">Restock at least <strong>70 pieces</strong> to satisfy projected demand.</div></div>
+          <div class="d-flex justify-content-between mt-3 small"><span class="text-muted-2">Prediction Confidence</span><span class="fw-bold" id="resConf" style="color:var(--success)">92%</span></div>
+        </div></div></div>
+      </div>
+
+      <!-- Model Evaluation (matches reference) -->
+      <div class="card mb-4"><div class="card-body">
+        <h3 class="panel-title">Model Evaluation</h3>
+        <p class="panel-sub mb-3">Performance metrics of the forecasting model.</p>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>Metric</th><th>Value</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="fw-medium">R² Score</td><td><span class="badge b-success">0.89</span></td><td class="text-muted-2">Proportion of demand variance explained by the model.</td></tr>
+            <tr><td class="fw-medium">Mean Absolute Error (MAE)</td><td><span class="badge b-info">4.2 units</span></td><td class="text-muted-2">Average absolute difference between actual and predicted.</td></tr>
+            <tr><td class="fw-medium">Root Mean Squared Error (RMSE)</td><td><span class="badge b-info">5.8 units</span></td><td class="text-muted-2">Penalizes larger prediction errors more heavily.</td></tr>
+            <tr><td class="fw-medium">Forecast Accuracy</td><td><span class="badge b-success">91.2%</span></td><td class="text-muted-2">Overall reliability of the demand forecast.</td></tr>
+            <tr><td class="fw-medium">Training Dataset</td><td><span class="badge b-neutral">36 months</span></td><td class="text-muted-2">Historical records used to train the regression model.</td></tr>
+          </tbody>
+        </table></div>
+      </div></div>
+
+      <!-- MLR Information Panel -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-7"><div class="card h-100"><div class="card-body">
+          <h3 class="panel-title mb-1"><i class="bi bi-diagram-3 me-1"></i>Multiple Linear Regression Model</h3>
+          <p class="panel-sub mb-3">The predicted demand (ŷ) is computed from a weighted combination of input features.</p>
+          <div class="p-3 mb-3" style="background:#fafbfc;border:1px dashed var(--border);border-radius:10px;font-family:monospace;font-size:.9rem;color:var(--text)">
+            ŷ = β₀ + β₁·PastDemand + β₂·TxnVolume + β₃·ActiveProjects − β₄·CurrentStock
+          </div>
+          <div class="row g-2 small">
+            <div class="col-6 col-md-4"><div class="result-line py-2"><div class="rl-label">β₀ (Intercept)</div><div class="fw-bold">12.0</div></div></div>
+            <div class="col-6 col-md-4"><div class="result-line py-2"><div class="rl-label">β₁ Past Demand</div><div class="fw-bold">0.62</div></div></div>
+            <div class="col-6 col-md-4"><div class="result-line py-2"><div class="rl-label">β₂ Txn Volume</div><div class="fw-bold">1.45</div></div></div>
+            <div class="col-6 col-md-4"><div class="result-line py-2"><div class="rl-label">β₃ Active Projects</div><div class="fw-bold">9.50</div></div></div>
+            <div class="col-6 col-md-4"><div class="result-line py-2"><div class="rl-label">β₄ Current Stock</div><div class="fw-bold">0.18</div></div></div>
+            <div class="col-6 col-md-4"><div class="result-line py-2"><div class="rl-label">Features</div><div class="fw-bold">4 variables</div></div></div>
+          </div>
+        </div></div></div>
+        <div class="col-lg-5"><div class="card h-100"><div class="card-body">
+          <h3 class="panel-title mb-1"><i class="bi bi-info-circle me-1"></i>Forecast Explanation</h3>
+          <p class="panel-sub mb-3">How to read this forecast.</p>
+          <div class="alert alert-soft-info mb-2"><strong>Demand Trend:</strong> Steel Bar demand is rising (+12% MoM) driven by 4 active structural projects.</div>
+          <div class="alert alert-soft-warning mb-2"><strong>Stock Risk:</strong> Current stock (80 pcs) is below predicted demand (150 pcs).</div>
+          <div class="alert alert-soft-success mb-0"><strong>Suggested Restock Date:</strong> Order by <strong>July 5, 2026</strong> to avoid stockout before delivery lead time.</div>
+        </div></div></div>
+      </div>
+
+      <!-- Forecast charts -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-8"><div class="card h-100"><div class="card-body">
+          <h3 class="panel-title mb-1">Monthly Forecast Graph</h3>
+          <p class="panel-sub mb-3">Historical demand and projected forecast (dashed).</p>
+          <div class="chart-box chart-h-lg"><canvas id="chartMonthlyForecast"></canvas></div>
+        </div></div></div>
+        <div class="col-lg-4"><div class="card h-100"><div class="card-body">
+          <h3 class="panel-title mb-1">Inventory Trend</h3>
+          <p class="panel-sub mb-3">Stock level decline over time.</p>
+          <div class="chart-box chart-h-lg"><canvas id="chartInventoryTrend"></canvas></div>
+        </div></div></div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-lg-5"><div class="card h-100"><div class="card-body">
+          <h3 class="panel-title mb-1">Historical Demand</h3>
+          <p class="panel-sub mb-3">Units consumed per month.</p>
+          <div class="chart-box chart-h-md"><canvas id="chartHistoricalDemand"></canvas></div>
+        </div></div></div>
+        <div class="col-lg-7"><div class="card h-100"><div class="card-body">
+          <div class="card-title-row"><h3 class="panel-title">Prediction History</h3><span class="badge b-gold">Auto-logged</span></div>
+          <p class="panel-sub mb-3">Past forecasts vs actual demand.</p>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>ID</th><th>Material</th><th>Month</th><th class="text-end">Predicted</th><th class="text-end">Actual</th><th class="text-center">Confidence</th></tr></thead>
+            <tbody id="fcHistBody"></tbody>
+          </table></div>
+        </div></div></div>
+      </div>
+
+      <!-- Integration Flow -->
+      <div class="card"><div class="card-body">
+        <h3 class="panel-title mb-1"><i class="bi bi-arrow-left-right me-1"></i>Integration Flow</h3>
+        <p class="panel-sub mb-4">How operational data feeds the forecasting engine.</p>
+        <div class="row g-3 align-items-center text-center">
+          <div class="col-md"><div class="p-3" style="background:var(--primary-soft);border-radius:12px"><i class="bi bi-box-seam fs-3" style="color:var(--primary)"></i><div class="fw-medium mt-2">Inventory Data</div><div class="small text-muted-2">Stock levels</div></div></div>
+          <div class="col-md-auto d-none d-md-block"><i class="bi bi-plus-lg text-muted-2"></i></div>
+          <div class="col-md"><div class="p-3" style="background:var(--primary-soft);border-radius:12px"><i class="bi bi-receipt fs-3" style="color:var(--primary)"></i><div class="fw-medium mt-2">Transactions</div><div class="small text-muted-2">Sales history</div></div></div>
+          <div class="col-md-auto d-none d-md-block"><i class="bi bi-plus-lg text-muted-2"></i></div>
+          <div class="col-md"><div class="p-3" style="background:var(--primary-soft);border-radius:12px"><i class="bi bi-kanban fs-3" style="color:var(--primary)"></i><div class="fw-medium mt-2">Projects</div><div class="small text-muted-2">Active demand</div></div></div>
+          <div class="col-md-auto"><i class="bi bi-arrow-right fs-4" style="color:var(--accent-dark)"></i></div>
+          <div class="col-md"><div class="p-3" style="background:rgba(230,168,23,.16);border-radius:12px"><i class="bi bi-cpu fs-3" style="color:var(--accent-dark)"></i><div class="fw-medium mt-2">MLR Engine</div><div class="small text-muted-2">Prediction</div></div></div>
+          <div class="col-md-auto"><i class="bi bi-arrow-right fs-4" style="color:var(--accent-dark)"></i></div>
+          <div class="col-md"><div class="p-3" style="background:rgba(31,157,85,.12);border-radius:12px"><i class="bi bi-graph-up-arrow fs-3" style="color:var(--success)"></i><div class="fw-medium mt-2">Forecast</div><div class="small text-muted-2">Restock plan</div></div></div>
+        </div>
+      </div></div>
+
+    </main>
+      <footer class="app-footer">
+        <span>&copy; 2026 Parabellum Steel &amp; Iron Works · Inventory &amp; Service Optimization System</span>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Help</a>
+          <span class="text-muted-2">v1.0.0</span>
+        </div>
+      </footer>
+  </div>
+</div>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tb = document.getElementById('fcHistBody');
+      FORECAST_HISTORY.forEach(f => {
+        tb.insertAdjacentHTML('beforeend', `<tr>
+          <td class="fw-id">${f.id}</td><td class="fw-medium">${f.material}</td>
+          <td>${f.month}</td><td class="text-end">${f.predicted}</td>
+          <td class="text-end">${f.actual}</td>
+          <td class="text-center"><span class="badge b-success">${f.conf}</span></td></tr>`);
+      });
+    });
+  </script>
+</body>
+</html>
